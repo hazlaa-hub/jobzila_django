@@ -1,0 +1,55 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JobZila - Job Listings</title>
+    <link rel="stylesheet" href="{% static 'jobs/styles.css' %}" />
+  </head>
+  <body>
+    <header>
+      <h1>JobZila</h1>
+      <nav>
+        <ul>
+          <li><a href="{% url 'home' %}">Home</a></li>
+          <li><a href="{% url 'job_search' %}">Job Search</a></li>
+          <li><a href="{% url 'job_listing' %}">Job Listing</a></li>
+          <li><a href="{% url 'blog_list' %}">Blog</a></li>  <!-- <--- Added Blog Link -->
+          <li><a href="{% url 'terms' %}">Terms of Service</a></li>
+          <li><a href="{% url 'privacy' %}">Privacy Policy</a></li>
+          <li><a href="{% url 'contact' %}">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="jobs-listing-section">
+        <h2>Job Listings</h2>
+
+        <!-- Django loop to show every job from our database! -->
+        {% for job in jobs %}
+          <div class="jobs-listing">
+            <h3>{{ job.title }}</h3>
+            <p><strong>Company:</strong> {{ job.company }}</p>
+            <p><strong>Location:</strong> {{ job.location }}</p>
+            <p>{{ job.jobdesc }}</p>
+          </div>
+        {% empty %}
+          <p>No job listings available right now. Check back soon!</p>
+        {% endfor %}
+
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        &copy; My Job board. All rights reserved. |
+        <a href="{% url 'contact' %}">Contact Us</a> |
+        <a href="{% url 'terms' %}">Terms</a> |
+        <a href="{% url 'privacy' %}">Privacy</a> |
+        <a href="{% url 'blog_list' %}">Blog</a>
+      </p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,49 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ post.title }} - JobZila Blog</title>
+    <link rel="stylesheet" href="{% static 'jobs/styles.css' %}" />
+  </head>
+  <body>
+    <header>
+      <h1>JobZila</h1>
+      <nav>
+        <ul>
+          <li><a href="{% url 'home' %}">Home</a></li>
+          <li><a href="{% url 'job_search' %}">Job Search</a></li>
+          <li><a href="{% url 'job_listing' %}">Job Listing</a></li>
+          <li><a href="{% url 'blog_list' %}">Blog</a></li>
+          <li><a href="{% url 'terms' %}">Terms of Service</a></li>
+          <li><a href="{% url 'privacy' %}">Privacy Policy</a></li>
+          <li><a href="{% url 'contact' %}">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="jobs-listing-section">
+        <h2>{{ post.title }}</h2>
+        <div class="jobs-listing">
+          <p><strong>Author:</strong> {{ post.author.username }}</p>
+          <p><strong>Published:</strong> {{ post.created_at|date:"F j, Y" }}</p>
+          <hr />
+          <p>{{ post.content|linebreaksbr }}</p>
+          <p><a href="{% url 'blog_list' %}">&larr; Back to all blog posts</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        &copy; My Job board. All rights reserved. |
+        <a href="{% url 'contact' %}">Contact Us</a> |
+        <a href="{% url 'terms' %}">Terms</a> |
+        <a href="{% url 'privacy' %}">Privacy</a> |
+        <a href="{% url 'blog_list' %}">Blog</a>
+      </p>
+    </footer>
+  </body>
+</html>
